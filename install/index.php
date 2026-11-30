@@ -23,7 +23,7 @@ $checks = [
     'پوشه storage قابل نوشتن' => is_writable(base_path('storage')),
 ];
 $installerVersion = trim((string)@file_get_contents(base_path('VERSION')));
-if (!preg_match('/^\d+\.\d+\.\d+$/', $installerVersion)) { $installerVersion = '0.6.53'; }
+if (!preg_match('/^\d+\.\d+\.\d+$/', $installerVersion)) { $installerVersion = '0.7.0'; }
 $canInstall = !in_array(false, $checks, true);
 $error = '';
 $success = false;
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $canInstall) {
 
         $migrationFiles = glob(base_path('database/migrations/*.sql')) ?: [];
         sort($migrationFiles, SORT_NATURAL);
-        if (count($migrationFiles) < 16) throw new RuntimeException('بسته نصب ناقص است: فایل‌های Migration کافی نیستند.');
+        if (count($migrationFiles) < 18 || !is_file(base_path('database/migrations/017_operating_expenses.sql')) || !is_file(base_path('database/migrations/017_phase12_company_transfer_columns.sql'))) throw new RuntimeException('بسته نصب ناقص است: فایل‌های Migration کافی نیستند.');
         foreach ($migrationFiles as $migrationFile) {
             $version = basename($migrationFile, '.sql');
             $sql = file_get_contents($migrationFile);

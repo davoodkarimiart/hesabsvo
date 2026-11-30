@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — Consolidated P24 customer release candidate
+- Consolidated P5–P24 reporting, expenses, transfers, UI, maintenance and MCP capabilities.
+- New-install version compatibility and both migration 017 files required.
+- Pending independent fresh-install acceptance; production upgrade is separate.
+
 ## 0.6.53 — Phase 11 MCP and backup hotfix
 - Added an authenticated JSON-RPC MCP endpoint with OAuth authorization, PKCE, expiring scoped tokens, and per-tool permission checks.
 - Added bounded report, customer, transfer, system-health, and developer diagnostics tools; financial row snapshots are returned only through the explicitly requested report-detail tool.

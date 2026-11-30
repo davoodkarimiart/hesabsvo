@@ -1,11 +1,11 @@
 {
   "product": "soltanhesab",
-  "release": "0.6.53-p24",
-  "notes": "P24: حفظ آخرین نشست معتبر مرورگر حساب توسعه‌دهنده آغازکننده از MCP، بدون باز کردن نشست سایر کاربران؛ دسترسی خواندنی OAuth Discovery در زمان تعمیرات.",
+  "release": "0.7.0",
+  "notes": "نسخه تجمیعی P24 برای نصب تازه؛ ارتقای سایت فعال پس از پذیرش جداگانه.",
   "files": [
     {
       "path": "app/Services/ReportingService.php",
-      "sha256": "f69e068750889542f74db87b1225da81559f2cf0cc395d2e43ccda2a66cf2cff"
+      "sha256": "0999c9e99cacc759c43e426f87aa09c1af88363909b80c4cb5632f4d606499e3"
     },
     {
       "path": "app/Services/TransferService.php",
@@ -49,7 +49,7 @@
     },
     {
       "path": "update_center.php",
-      "sha256": "3af0eb8f77e487a0928a6851a3029722ec641f3d2948c7b36d5c8f403b6a00db"
+      "sha256": "1c2948e6ea8b629904bb2028c81b04bc956390a18ed1e1e656212f7c0059d26d"
     },
     {
       "path": "app/Services/CompanyService.php",
@@ -81,7 +81,7 @@
     },
     {
       "path": "mcp.php",
-      "sha256": "4b09a8aa930854cb24cc76702393e490a9c1413f2ac8336fffe9ea8933f8f9a6"
+      "sha256": "4f5f71a225ce9fb1278d710cafb66b8d2068dbe1ef208d8caa30ff1514ec6d8f"
     },
     {
       "path": "oauth.php",

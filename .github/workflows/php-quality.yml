@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Release source integrity
         run: |
-          test "$(cat VERSION)" = "0.6.53"
+          test "$(cat VERSION)" = "0.7.0"
           test ! -e config/config.php
           test ! -e storage/installed.lock
           test ! -e storage/mcp/credentials.json

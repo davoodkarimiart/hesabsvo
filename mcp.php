@@ -53,7 +53,7 @@ if(!is_array($req)||array_is_list($req)||($req['jsonrpc']??'')!=='2.0'||!is_stri
 $id=$req['id']??null;$method=$req['method'];$params=$req['params']??[];
 if($id===null){http_response_code(202);exit;}
 if(!is_int($id)&&!is_string($id))$reply(null,null,['code'=>-32600,'message'=>'Invalid id']);
-if($method==='initialize')$reply($id,['protocolVersion'=>'2025-11-25','capabilities'=>['tools'=>['listChanged'=>false]],'serverInfo'=>['name'=>'soltan-hesab','version'=>'0.6.53']]);
+if($method==='initialize')$reply($id,['protocolVersion'=>'2025-11-25','capabilities'=>['tools'=>['listChanged'=>false]],'serverInfo'=>['name'=>'soltan-hesab','version'=>trim((string)@file_get_contents(__DIR__.'/VERSION'))]]);
 if($method==='ping')$reply($id,[]);
 $toolDefs=[];
 if($canCompany){
@@ -317,7 +317,7 @@ if($method==='tools/call'){
  } elseif($name==='diagnostics_health' && $canDiag){
   $dbOk=false;try{Database::connection()->query('SELECT 1');$dbOk=true;}catch(Throwable $ignore){}
   $dir=__DIR__.'/storage/logs';$data=['version'=>trim((string)@file_get_contents(__DIR__.'/VERSION')),'php_version'=>PHP_VERSION,'database_ok'=>$dbOk,'log_directory_readable'=>is_dir($dir)&&is_readable($dir),'time'=>date(DATE_ATOM)];
-  $state=json_decode((string)@file_get_contents(__DIR__.'/storage/updates/current.json'),true);$data['installed_release']=is_array($state)?($state['release']??null):null;
+  $state=json_decode((string)@file_get_contents(__DIR__.'/storage/updates/current.json'),true);$data['installed_release']=is_array($state)?($state['release']??$data['version']):$data['version'];
   $data['expense_tables_ready']=null;$data['maintenance_active']=null;
   if($dbOk){try{$data['expense_tables_ready']=ExpenseService::ready();$data['maintenance_active']=MaintenanceP13::active(MaintenanceP13::read());}catch(Throwable $ignore){}}
  } elseif($name==='diagnostics_logs' && $canDiag){

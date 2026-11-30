@@ -352,7 +352,8 @@ final class PopupP21 {
         $file=dirname(__DIR__,2).'/storage/updates/current.json';
         $state=is_file($file)?json_decode((string)file_get_contents($file),true):null;
         $release=is_array($state)?($state['release']??''):'';
-        return is_string($release)&&preg_match('/^0\.6\.\d+-p\d+$/D',$release)?$release:'0.6.53';
+        $base=trim((string)@file_get_contents(dirname(__DIR__,2).'/VERSION'));
+        return is_string($release)&&preg_match('/^0\.\d{1,2}\.\d{1,3}(?:-p\d{1,4})?$/D',$release)?$release:($base!==''?$base:'0.7.0');
     }
     public static function mcpItems(array $items):array{
         if(!array_is_list($items)||count($items)<1||count($items)>24)throw new RuntimeException('Invalid item count');

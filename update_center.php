@@ -15,8 +15,8 @@ function updateFetch(string $url):string {
  return $r;
 }
 function updatePriority(string $s):int {
- if(!preg_match('/^0\.6\.(\d+)-p(\d+)$/D',$s,$m))return 0;
- return (int)$m[1]*100000+(int)$m[2];
+ if(!preg_match('/^0\.(\d{1,2})\.(\d{1,3})(?:-p(\d{1,4}))?$/D',$s,$m))return 0;
+ return (int)$m[1]*10000000+(int)$m[2]*10000+(int)($m[3]??0);
 }
 function updateAllowedPath(string $p):bool {
  if($p==='cron_soltan_backup.php')return false;
@@ -86,7 +86,10 @@ function updateManifest():array {
 
 function updateCurrentState():array {
  $file=__DIR__.'/storage/updates/current.json';
- if(!is_file($file))return ['release'=>'0.6.53-p2'];
+ if(!is_file($file)){
+  $base=trim((string)@file_get_contents(__DIR__.'/VERSION'));
+  return ['release'=>updatePriority($base)>=updatePriority('0.7.0')?$base:'0.6.53-p2'];
+ }
  $s=json_decode((string)file_get_contents($file),true,16,JSON_THROW_ON_ERROR);
  if(!is_array($s)||updatePriority((string)($s['release']??''))===0)throw new RuntimeException('Invalid installed release state');
  return $s;
@@ -137,7 +140,7 @@ function updateApply(array $m,string $action,string $expectedRelease,string $exp
  return ['state'=>$state,'message'=>$msg,'database_backup'=>$dbBackup['name']??null];
 }
 function updateInstallRemote(string $release,string $commit):array {
- if(!preg_match('/^0\.6\.\d+-p\d+$/D',$release)||!preg_match('/^[a-f0-9]{40}$/D',$commit))throw new RuntimeException('Invalid confirmed release');
+ if(updatePriority($release)===0||!preg_match('/^[a-f0-9]{40}$/D',$commit))throw new RuntimeException('Invalid confirmed release');
  $m=updateManifest();
  if($m['_source']!=='GitHub API')throw new RuntimeException('Live GitHub release verification failed');
  @set_time_limit(180);
@@ -153,8 +156,7 @@ header('Pragma: no-cache');header('Expires: 0');
 header('X-Robots-Tag: noindex, nofollow');
 $stateDir=__DIR__.'/storage/updates';
 $stateFile=$stateDir.'/current.json';
-$state=['release'=>'0.6.53-p2'];
-if(is_file($stateFile)){$stored=json_decode((string)file_get_contents($stateFile),true);if(is_array($stored)&&isset($stored['release']))$state=$stored;}
+$state=updateCurrentState();
 
 $err='';$msg='';$m=null;
 try{
